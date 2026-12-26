@@ -1,0 +1,18 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Machine-specific notes, local equilibria, simulation data and derived outputs
+README.local.md
+/grid_file/
+/gfile/
+/results/
+/examples/159243_mas.csv
+/examples/*.npz
+/validation/*.npz
+*.nc
+*.mat
+.env
