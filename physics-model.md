@@ -9,22 +9,22 @@ DIII-D #159243 的 $n=4,5,6$ 三联图采用 `model="bout"`。在静态、轴对
 固定极向磁通 $\psi$ 和环向模数 $n$，记安全因子为 $q$。用 $\theta_B,\zeta_B$ 表示 Boozer 极向角和环向角。取时间因子 $e^{-i\omega t}$，令剪切变量 $\Phi=B\phi$，其中 $\phi$ 为 BOUT++ 三场方程中的电势变量。其空间部分满足
 
 $$
--\mathcal{D}(H\mathcal{D}\Phi)+N\Phi=\omega^2 J\Phi,\qquad \mathcal{D}=\partial_{\theta_B}+q\,\partial_{\zeta_B}.
+-\mathcal{D}(H\mathcal{D}\Phi)+N\Phi=\omega^2 J\Phi,\qquad \mathcal{D}=\partial_{\theta_B}+q\thinspace \partial_{\zeta_B}.
 $$
 
-写成 $\Phi=u(\theta_B)e^{-i|n|\zeta_B}$ 后，$\mathcal{D}$ 对振幅的作用为 $\partial_{\theta_B}-i|n|q$，边界条件为 $u(\theta_B+2\pi)=u(\theta_B)$。各磁面独立求出一组 $\omega_j^2(\psi)$。沿半径排列 $f_j=\sqrt{\omega_j^2}/(2\pi)$，就得到连续谱的各支。
+写成 $\Phi=u(\theta_B)e^{-i|n|\zeta_B}$ 后， $\mathcal{D}$ 对振幅的作用为 $\partial_{\theta_B}-i|n|q$，边界条件为 $u(\theta_B+2\pi)=u(\theta_B)$。各磁面独立求出一组 $\omega_j^2(\psi)$。沿半径排列 $f_j=\sqrt{\omega_j^2}/(2\pi)$，就得到连续谱的各支。
 
 ### 三项系数的物理含义
 
-令 $G=|\nabla\psi|^2$，$D$ 为第 2 节定义的磁面几何系数，$B$ 为局部磁场强度。下式采用 SI 单位。
+令 $G=|\nabla\psi|^2$， $D$ 为第 2 节定义的磁面几何系数， $B$ 为局部磁场强度。下式采用 SI 单位。
 
 $$
 H=\frac{G}{D},\qquad J=\frac{\mu_0\rho_m DG}{B^4},\qquad N_{\rm bout}=\frac{4\Pi D c^2}{B^4(1+\Pi/B^2)} .
 $$
 
-**磁张力与惯性。** $H$ 给出磁力线弯曲的权重，$J$ 是惯性权重。质量密度取 $\rho_m=A_i m_p n_i$，其中 $m_p$ 是质子质量。本例取 $A_i=2$，离子数密度 $n_i$ 来自网格 `Niexp`。
+**磁张力与惯性。** $H$ 给出磁力线弯曲的权重， $J$ 是惯性权重。质量密度取 $\rho_m=A_i m_p n_i$，其中 $m_p$ 是质子质量。本例取 $A_i=2$，离子数密度 $n_i$ 来自网格 `Niexp`。
 
-**热压缩。** $N$ 来源于压强和涡量之间的曲率耦合。本例假设三组模拟都采用 `GK_gamma` 闭合，$\Pi=\mu_0(P_e+7P_i/4)$。$c=(\mathbf{b}\times\boldsymbol{\kappa})\cdot\nabla\psi$ 取自网格 `bxcvx`。第 3 节逐步推导磁面方程，第 4 节给出矩阵和回代检验。
+**热压缩。** $N$ 来源于压强和涡量之间的曲率耦合。本例假设三组模拟都采用 `GK_gamma` 闭合， $\Pi=\mu_0(P_e+7P_i/4)$。 $c=(\mathbf{b}\times\boldsymbol{\kappa})\cdot\nabla\psi$ 取自网格 `bxcvx`。第 3 节逐步推导磁面方程，第 4 节给出矩阵和回代检验。
 
 | 选项 | 剪切波的压缩项 | 独立声波分支 | 适用场景 |
 |---|---|---|---|
@@ -41,7 +41,7 @@ $$
 
 ### 磁通和角坐标
 
-$\psi$ 是每弧度极向磁通，$dl$ 是极向截面上的弧长元。令 $R$ 为到对称轴的距离，$B_p$ 为极向场大小，$B^2=B_p^2+B_\phi^2$。用磁轴和边界处的磁通定义径向坐标，$\Phi_N$ 表示归一化环向磁通。
+$\psi$ 是每弧度极向磁通， $dl$ 是极向截面上的弧长元。令 $R$ 为到对称轴的距离， $B_p$ 为极向场大小， $B^2=B_p^2+B_\phi^2$。用磁轴和边界处的磁通定义径向坐标， $\Phi_N$ 表示归一化环向磁通。
 
 $$
 \psi_N=\frac{\psi-\psi_{\rm axis}}{\psi_{\rm edge}-\psi_{\rm axis}},\qquad \rho_{\rm tor}=\sqrt{\Phi_N},\qquad G=|\nabla\psi|^2=(RB_p)^2 .
@@ -50,13 +50,13 @@ $$
 BOUT++ 局部网格优先使用已有的环向磁通映射。缺少映射时可用 $\psi_N$，避免把网格两端当成磁轴和边界。对 G-EQDSK，程序在包围磁轴的闭合磁面上重建场量，由全域 $q$ 积分求 $\Phi_N$。
 
 $$
-F=|RB_\phi|,\qquad D=qF+\frac{1}{2\pi}\oint B_p\,dl,\qquad q_{\rm geom}=\frac{1}{2\pi}\oint\frac{|B_\phi|}{RB_p}\,dl .
+F=|RB_\phi|,\qquad D=qF+\frac{1}{2\pi}\oint B_p\thinspace dl,\qquad q_{\rm geom}=\frac{1}{2\pi}\oint\frac{|B_\phi|}{RB_p}\thinspace dl .
 $$
 
-程序取 $q>0$，两角按正螺距约定选向。本例 $q=|\mathrm{ShiftAngle}|/(2\pi)$，其中扭转角未经折回，$dl=|\mathrm{hthe}\times\mathrm{dy}|$。其他网格也可读 `q`、`qpsi`，缺失时用 $q_{\rm geom}$。若 $q=q_{\rm geom}$ 且 $F$ 是磁面函数，代入 $F=R|B_\phi|$ 可得
+程序取 $q\gt 0$，两角按正螺距约定选向。本例 $q=|\mathrm{ShiftAngle}|/(2\pi)$，其中扭转角未经折回， $dl=|\mathrm{hthe}\times\mathrm{dy}|$。其他网格也可读 `q`、`qpsi`，缺失时用 $q_{\rm geom}$。若 $q=q_{\rm geom}$ 且 $F$ 是磁面函数，代入 $F=R|B_\phi|$ 可得
 
 $$
-2\pi D=\oint\left(B_p+\frac{B_\phi^2}{B_p}\right)dl=\oint\frac{B^2}{B_p}\,dl .
+2\pi D=\oint\left(B_p+\frac{B_\phi^2}{B_p}\right)dl=\oint\frac{B^2}{B_p}\thinspace dl .
 $$
 
 ### 沿场相位如何变化
@@ -64,7 +64,7 @@ $$
 记 $s_\parallel$ 为沿磁力线的弧长。令 $\mathbf{b}=\mathbf{B}/B$。由 $dl/ds_\parallel=B_p/B$ 和直磁力线条件 $d\zeta_B/d\theta_B=q$，可得
 
 $$
-\theta_B(l)=2\pi\frac{\int_0^l(B^2/B_p)\,dl'}{\oint(B^2/B_p)\,dl'},\qquad
+\theta_B(l)=2\pi\frac{\int_0^l(B^2/B_p)\thinspace dl'}{\oint(B^2/B_p)\thinspace dl'},\qquad
 \frac{d\theta_B}{ds_\parallel}=\frac{B}{D},\qquad
 \nabla_\parallel=\mathbf{b}\cdot\nabla=\frac{B}{D}\mathcal{D} .
 $$
@@ -75,17 +75,17 @@ $$
 k_{\parallel,m}(\psi,\theta_B)=\mathbf{b}\cdot\nabla S_m=\frac{B}{D}(m-|n|q)=-\frac{B}{D}k_m .
 $$
 
-$D$ 是磁面函数，$B$ 随极向角变化，故单个谐波的 $k_\parallel$ 一般也随极向角变化，单位为 $\mathrm{m}^{-1}$。反转空间相位会改变波数符号，本文静态理想模型的频率保持不变。
+$D$ 是磁面函数， $B$ 随极向角变化，故单个谐波的 $k_\parallel$ 一般也随极向角变化，单位为 $\mathrm{m}^{-1}$。反转空间相位会改变波数符号，本文静态理想模型的频率保持不变。
 
 ### 圆柱极限与实际网格
 
-记 $R_0$ 为大半径，$B_0$ 为参考场强。大纵横比下若 $B\simeq B_0$ 且 $D\simeq qR_0B_0$，冷等离子体单谐波满足
+记 $R_0$ 为大半径， $B_0$ 为参考场强。大纵横比下若 $B\simeq B_0$ 且 $D\simeq qR_0B_0$，冷等离子体单谐波满足
 
 $$
-|k_{\parallel,m}|\simeq\frac{\left|\,|n|-m/q\,\right|}{R_0},\qquad v_A=\frac{B_0}{\sqrt{\mu_0\rho_m}},\qquad f_m=\frac{|k_{\parallel,m}|v_A}{2\pi}.
+|k_{\parallel,m}|\simeq\frac{\left|\thinspace |n|-m/q\thinspace \right|}{R_0},\qquad v_A=\frac{B_0}{\sqrt{\mu_0\rho_m}},\qquad f_m=\frac{|k_{\parallel,m}|v_A}{2\pi}.
 $$
 
-> **网格实例**　在 $q_{\min}=2.953800$ 面上，$n=6$、$m=18$ 给出 $k_m=-0.27720$。该面 $D=10.1456\,\mathrm{T\,m}$，$B$ 为 1.7188 至 2.4373 T，故 $|k_{\parallel,18}|$ 为 0.04696 至 0.06659 $\mathrm{m}^{-1}$。耦合谱支一般含有多个 $m$，需要联立求解。
+> **网格实例**　在 $q_{\min}=2.953800$ 面上， $n=6$、 $m=18$ 给出 $k_m=-0.27720$。该面 $D=10.1456\thinspace \mathrm{T\thinspace m}$， $B$ 为 1.7188 至 2.4373 T，故 $|k_{\parallel,18}|$ 为 0.04696 至 0.06659 $\mathrm{m}^{-1}$。耦合谱支一般含有多个 $m$，需要联立求解。
 
 ## 3. 从 BOUT++ 三场方程推导逐磁面方程
 
@@ -95,9 +95,9 @@ $$
 
 #### 变量和算符
 
-用 $x$ 标记磁面，$\tau$ 为归一化时间。$U$ 是涡量，$\Psi$ 是磁扰动变量，$P$ 是热压扰动。$\phi$ 和 $J_\parallel$ 分别由涡量反演和平行电流关系确定。$\Psi$ 与平衡极向磁通 $\psi$ 含义不同，$J_\parallel$ 也与第 1 节的惯性权重 $J$ 不同。以下扰动量均用代码单位。
+用 $x$ 标记磁面， $\tau$ 为归一化时间。 $U$ 是涡量， $\Psi$ 是磁扰动变量， $P$ 是热压扰动。 $\phi$ 和 $J_\parallel$ 分别由涡量反演和平行电流关系确定。 $\Psi$ 与平衡极向磁通 $\psi$ 含义不同， $J_\parallel$ 也与第 1 节的惯性权重 $J$ 不同。以下扰动量均用代码单位。
 
-记 $\widehat{B}$、$n_0$、$\widehat{P}_0$、$J_0$ 为归一化平衡场强、密度、热压和电流变量。令 $\widehat{\nabla}$ 作用于归一化空间坐标，$\widehat{\nabla}_\parallel=\mathbf{b}\cdot\widehat{\nabla}$，$\widehat{\boldsymbol{\kappa}}=(\mathbf{b}\cdot\widehat{\nabla})\mathbf{b}$。将曲率和平流分别记作
+记 $\widehat{B}$、 $n_0$、 $\widehat{P} _ 0$、 $J_0$ 为归一化平衡场强、密度、热压和电流变量。令 $\widehat{\nabla}$ 作用于归一化空间坐标， $\widehat{\nabla} _ \parallel=\mathbf{b}\cdot\widehat{\nabla}$， $\widehat{\boldsymbol{\kappa}}=(\mathbf{b}\cdot\widehat{\nabla})\mathbf{b}$。将曲率和平流分别记作
 
 $$
 \mathcal{C} a=(\mathbf{b}\times\widehat{\boldsymbol{\kappa}})\cdot\widehat{\nabla} a,\qquad
@@ -109,23 +109,23 @@ $$
 取静态轴对称平衡，保留平行电流项，采用随磁面变化的离子密度。线性化后，沿扰动磁场对一阶扰动求导产生二阶小量，故此处的平行导数沿平衡磁场。按 `elm_pb.cxx` 的符号，三条演化方程为
 
 $$
-\partial_\tau\Psi=-\widehat{B}^{-1}\widehat{\nabla}_\parallel(\widehat{B}\phi),
+\partial_\tau\Psi=-\widehat{B}^{-1}\widehat{\nabla} _ \parallel(\widehat{B}\phi),
 $$
 
 $$
-\partial_\tau U=-\widehat{B}^2\widehat{\nabla}_\parallel J_\parallel
+\partial_\tau U=-\widehat{B}^2\widehat{\nabla} _ \parallel J_\parallel
 +\mathcal{C} P+\widehat{B}^2\mathcal{E}(\Psi,J_0),
 $$
 
 $$
-\partial_\tau P=-\mathcal{E}(\phi,\widehat{P}_0)-2\beta_{\rm code}\mathcal{C}\phi .
+\partial_\tau P=-\mathcal{E}(\phi,\widehat{P} _ 0)-2\beta_{\rm code}\mathcal{C}\phi .
 $$
 
-写出电势反演和电流关系。$\mathcal{R}_1$ 表示至多含一次扰动空间导数的项，例如密度梯度与电势梯度的点积。这里对应采用 `Niexp` 剖面的变密度分支（`constn0=false`）和演化 $\Psi$ 的分支。
+写出电势反演和电流关系。 $\mathcal{R} _ 1$ 表示至多含一次扰动空间导数的项，例如密度梯度与电势梯度的点积。这里对应采用 `Niexp` 剖面的变密度分支（`constn0=false`）和演化 $\Psi$ 的分支。
 
 $$
-U=n_0\widehat{\nabla}_\perp^2\phi+\mathcal{R}_1\phi,\qquad
-J_\parallel=\widehat{\nabla}_\perp^2\Psi .
+U=n_0\widehat{\nabla} _ \perp^2\phi+\mathcal{R} _ 1\phi,\qquad
+J_\parallel=\widehat{\nabla} _ \perp^2\Psi .
 $$
 
 #### 关闭平行声波时还保留什么
@@ -138,38 +138,38 @@ $$
 
 #### 在一个磁面附近取短径向波长
 
-在远离磁轴和分离面的闭合磁面 $x=x_0$ 附近，令各扰动具有相同的快速径向相位。$\widetilde{a}$ 沿径向缓慢变化，保留其完整角向依赖。记 $\Delta x$ 为包络宽度，$L_x$ 为平衡在 $x$ 坐标中的变化尺度。
+在远离磁轴和分离面的闭合磁面 $x=x_0$ 附近，令各扰动具有相同的快速径向相位。 $\widetilde{a}$ 沿径向缓慢变化，保留其完整角向依赖。记 $\Delta x$ 为包络宽度， $L_x$ 为平衡在 $x$ 坐标中的变化尺度。
 
 $$
-a=\widetilde{a}(x,\theta_B,\zeta_B)\,E,\qquad
+a=\widetilde{a}(x,\theta_B,\zeta_B)\thinspace E,\qquad
 E=e^{ik_x(x-x_0)-i\widehat{\omega}\tau},\qquad
 |k_x|^{-1}\ll\Delta x\ll L_x .
 $$
 
-固定 $n$ 和角向尺度，取有限频率的剪切波。$k_x$ 乘的是归一化磁通差，法向物理波数大小为 $|k_x||\nabla x|$。它和极向谐波因子 $k_m=|n|q-m$、沿场波数 $k_{\parallel,m}$ 是三个不同的量。
+固定 $n$ 和角向尺度，取有限频率的剪切波。 $k_x$ 乘的是归一化磁通差，法向物理波数大小为 $|k_x||\nabla x|$。它和极向谐波因子 $k_m=|n|q-m$、沿场波数 $k_{\parallel,m}$ 是三个不同的量。
 
 $$
 \partial_x a=E(ik_x\widetilde{a}+\partial_x\widetilde{a}),\qquad
 \partial_x^2 a=E(-k_x^2\widetilde{a}+2ik_x\partial_x\widetilde{a}+\partial_x^2\widetilde{a}).
 $$
 
-磁场切向于磁面，故 $\mathbf{b}\cdot\widehat{\nabla} x=0$。令 $G_x=|\widehat{\nabla} x|^2$，$c_x=\mathcal{C} x$。把上式代入各算符，得到
+磁场切向于磁面，故 $\mathbf{b}\cdot\widehat{\nabla} x=0$。令 $G_x=|\widehat{\nabla} x|^2$， $c_x=\mathcal{C} x$。把上式代入各算符，得到
 
 $$
-\widehat{\nabla}_\parallel a=E\,\widehat{\nabla}_\parallel\widetilde{a},\qquad
+\widehat{\nabla} _ \parallel a=E\thinspace \widehat{\nabla} _ \parallel\widetilde{a},\qquad
 \mathcal{C} a=E(ik_xc_x\widetilde{a}+\mathcal{C}\widetilde{a}).
 $$
 
 再看垂直拉普拉斯算符。快速相位的梯度已经垂直于磁场，所以第一次求导给出
 
 $$
-\widehat{\nabla}_\perp a=E\left(ik_x\widetilde{a}\,\widehat{\nabla} x+\widehat{\nabla}_\perp\widetilde{a}\right).
+\widehat{\nabla} _ \perp a=E\left(ik_x\widetilde{a}\thinspace \widehat{\nabla} x+\widehat{\nabla} _ \perp\widetilde{a}\right).
 $$
 
 第二次求导时，只有再作用于 $E$ 才产生第二个 $ik_x$。这一项的系数是 $\widehat{\nabla} x\cdot\widehat{\nabla} x=G_x$，因而
 
 $$
-\widehat{\nabla}_\perp^2 a=E\left[(ik_x)^2G_x\widetilde{a}+O(|k_x|)\right]
+\widehat{\nabla} _ \perp^2 a=E\left[(ik_x)^2G_x\widetilde{a}+O(|k_x|)\right]
 =E\left[-k_x^2G_x\widetilde{a}+O(|k_x|)\right].
 $$
 
@@ -177,16 +177,16 @@ $$
 
 #### 为什么平衡压强和电流梯度项可以略去
 
-取 $\widetilde{\phi}=O(1)$。因 $\widehat{P}_0=\widehat{P}_0(x)$，平流项中可能正比于 $k_x$ 的部分恰好为零。
+取 $\widetilde{\phi}=O(1)$。因 $\widehat{P} _ 0=\widehat{P} _ 0(x)$，平流项中可能正比于 $k_x$ 的部分恰好为零。
 
 $$
-(\mathbf{b}\times\widehat{\nabla} x)\cdot\widehat{\nabla}\widehat{P}_0
-=\widehat{P}_0'(x)(\mathbf{b}\times\widehat{\nabla} x)\cdot\widehat{\nabla} x=0 .
+(\mathbf{b}\times\widehat{\nabla} x)\cdot\widehat{\nabla}\widehat{P} _ 0
+=\widehat{P} _ 0'(x)(\mathbf{b}\times\widehat{\nabla} x)\cdot\widehat{\nabla} x=0 .
 $$
 
-所以 $\mathcal{E}(\phi,\widehat{P}_0)$ 为 $O(1)$，再经一次曲率导数至多为 $O(|k_x|)$。感应方程给出 $\Psi=O(1)$，即使 $J_0$ 在面上有变化，$\mathcal{E}(\Psi,J_0)$ 也至多为 $O(|k_x|)$。两者均低于涡量方程中的 $O(k_x^2)$ 项。
+所以 $\mathcal{E}(\phi,\widehat{P} _ 0)$ 为 $O(1)$，再经一次曲率导数至多为 $O(|k_x|)$。感应方程给出 $\Psi=O(1)$，即使 $J_0$ 在面上有变化， $\mathcal{E}(\Psi,J_0)$ 也至多为 $O(|k_x|)$。两者均低于涡量方程中的 $O(k_x^2)$ 项。
 
-> **同阶的三项**　对有限非零 $\widehat{\omega}$，一般有 $P=O(|k_x|)$，$U,J_\parallel=O(k_x^2)$。涡量的时间导数、平行电流的沿场导数和 $\mathcal{C} P$ 可以同时达到二阶。压强方程里只有一次快速导数，反馈到涡量后又多一次。
+> **同阶的三项**　对有限非零 $\widehat{\omega}$，一般有 $P=O(|k_x|)$， $U,J_\parallel=O(k_x^2)$。涡量的时间导数、平行电流的沿场导数和 $\mathcal{C} P$ 可以同时达到二阶。压强方程里只有一次快速导数，反馈到涡量后又多一次。
 
 ### 3.3 消去磁扰动和压强，保留径向二阶项
 
@@ -195,8 +195,8 @@ $$
 平衡静止，时间导数只作用于扰动。对第 3.1 节的涡量方程求导，并用电流定义替换 $J_\parallel$，可得
 
 $$
-\partial_\tau^2 U=-\widehat{B}^2\widehat{\nabla}_\parallel
-(\widehat{\nabla}_\perp^2\partial_\tau\Psi)
+\partial_\tau^2 U=-\widehat{B}^2\widehat{\nabla} _ \parallel
+(\widehat{\nabla} _ \perp^2\partial_\tau\Psi)
 +\mathcal{C}\partial_\tau P+\widehat{B}^2\mathcal{E}(\partial_\tau\Psi,J_0).
 $$
 
@@ -204,7 +204,7 @@ $$
 
 $$
 n_0G_x\partial_x^2\partial_\tau^2\phi
-\simeq -\widehat{B}^2\widehat{\nabla}_\parallel\left(G_x\partial_x^2\partial_\tau\Psi\right)
+\simeq -\widehat{B}^2\widehat{\nabla} _ \parallel\left(G_x\partial_x^2\partial_\tau\Psi\right)
 +c_x\partial_x\partial_\tau P .
 $$
 
@@ -215,16 +215,16 @@ $$
 令 $\widehat{\Phi}=\widehat{B}\phi$。平行电流项和感应方程各有一个负号，代入后得到正号。
 
 $$
--\widehat{B}^2\widehat{\nabla}_\parallel(G_x\partial_x^2\partial_\tau\Psi)
-=\widehat{B}^2\widehat{\nabla}_\parallel\left[G_x\partial_x^2
-\left(\widehat{B}^{-1}\widehat{\nabla}_\parallel\widehat{\Phi}\right)\right].
+-\widehat{B}^2\widehat{\nabla} _ \parallel(G_x\partial_x^2\partial_\tau\Psi)
+=\widehat{B}^2\widehat{\nabla} _ \parallel\left[G_x\partial_x^2
+\left(\widehat{B}^{-1}\widehat{\nabla} _ \parallel\widehat{\Phi}\right)\right].
 $$
 
-令 $\phi=E\widetilde{\phi}$，$w=\widehat{B}\widetilde{\phi}$。由于 $\widehat{\nabla}_\parallel E=0$，括号内的径向导数作用于 $E(\widehat{B}^{-1}\widehat{\nabla}_\parallel w)$。两次都作用于 $E$ 才给出二阶贡献，即
+令 $\phi=E\widetilde{\phi}$， $w=\widehat{B}\widetilde{\phi}$。由于 $\widehat{\nabla} _ \parallel E=0$，括号内的径向导数作用于 $E(\widehat{B}^{-1}\widehat{\nabla} _ \parallel w)$。两次都作用于 $E$ 才给出二阶贡献，即
 
 $$
-(-k_x^2)E\,\widehat{B}^2\widehat{\nabla}_\parallel
-\left(\frac{G_x}{\widehat{B}}\widehat{\nabla}_\parallel w\right).
+(-k_x^2)E\thinspace \widehat{B}^2\widehat{\nabla} _ \parallel
+\left(\frac{G_x}{\widehat{B}}\widehat{\nabla} _ \parallel w\right).
 $$
 
 $G_x/\widehat{B}$ 沿磁力线变化，必须留在外层平行导数内。若 $\partial_x$ 作用于 $q(x)$ 等系数，所得项就少一个快速导数。完整的径向导数和平行导数一般不可交换。
@@ -245,7 +245,7 @@ $$
 
 $$
 -\widehat{\omega}^2n_0G_x\phi=
-\widehat{B}^2\widehat{\nabla}_\parallel\left(\frac{G_x}{\widehat{B}}\widehat{\nabla}_\parallel\widehat{\Phi}\right)
+\widehat{B}^2\widehat{\nabla} _ \parallel\left(\frac{G_x}{\widehat{B}}\widehat{\nabla} _ \parallel\widehat{\Phi}\right)
 -2\beta_{\rm code}c_x^2\phi .
 $$
 
@@ -256,33 +256,33 @@ $$
 恢复径向依赖，令 $a(x,\theta_B,\zeta_B)$ 为未分离快速相位的电势振幅。将第 3.3 节消元后的频域方程按径向导数次数排列，其结构为
 
 $$
-\mathcal{L}_2(x,\widehat{\omega})\,\partial_x^2 a+
-\mathcal{L}_1(x,\widehat{\omega})\,\partial_x a+
-\mathcal{L}_0(x,\widehat{\omega})\,a=0 .
+\mathcal{L} _ 2(x,\widehat{\omega})\thinspace \partial_x^2 a+
+\mathcal{L} _ 1(x,\widehat{\omega})\thinspace \partial_x a+
+\mathcal{L} _ 0(x,\widehat{\omega})\thinspace a=0 .
 $$
 
-每个 $\mathcal{L}_j$ 只在面内求导。将各项移到等式左侧，径向二阶导数的系数作用于角向函数 $v$，得到
+每个 $\mathcal{L} _ j$ 只在面内求导。将各项移到等式左侧，径向二阶导数的系数作用于角向函数 $v$，得到
 
 $$
-\mathcal{L}_2v=-\widehat{B}^2\widehat{\nabla}_\parallel
-\left[\frac{G_x}{\widehat{B}}\widehat{\nabla}_\parallel(\widehat{B}v)\right]
+\mathcal{L} _ 2v=-\widehat{B}^2\widehat{\nabla} _ \parallel
+\left[\frac{G_x}{\widehat{B}}\widehat{\nabla} _ \parallel(\widehat{B}v)\right]
 +\left(2\beta_{\rm code}c_x^2-\widehat{\omega}^2 n_0G_x\right)v .
 $$
 
 代入第 3.2 节的波包，约去 $-k_x^2$ 和快速相位。固定包络时，一次快速导数项降为 $O(1/|k_x|)$，无快速导数项降为 $O(1/k_x^2)$。再让包络收窄到 $x_0$，保持 $|k_x|\Delta x\gg1$。记该面上的电势振幅为 $v$，则
 
 $$
-\mathcal{L}_2(x_0,\widehat{\omega})\,v=0,\qquad v\neq 0 .
+\mathcal{L} _ 2(x_0,\widehat{\omega})\thinspace v=0,\qquad v\neq 0 .
 $$
 
-若 $\mathcal{L}_2$ 可逆，主阶只能取 $v=0$。若存在非零周期函数 $v$ 使 $\mathcal{L}_2v=0$，就无法由全局方程唯一解出该分量的径向二阶导数。这种退化给出理想连续谱的局部共振条件 [4]。决定频率的算符里只剩该面上的系数和沿场导数。
+若 $\mathcal{L} _ 2$ 可逆，主阶只能取 $v=0$。若存在非零周期函数 $v$ 使 $\mathcal{L} _ 2v=0$，就无法由全局方程唯一解出该分量的径向二阶导数。这种退化给出理想连续谱的局部共振条件 [4]。决定频率的算符里只剩该面上的系数和沿场导数。
 
 #### 用单谐波说明退化条件
 
-取冷等离子体，令该面各系数不随角度变化，$\widehat{\nabla}_\parallel v=i\widehat{k}_\parallel v$。此时 $\mathcal{L}_2$ 在该谐波上退化为一个数。令 $\bar{L}$ 为参考长度，$\widehat{k}_\parallel=\bar{L} k_\parallel$，$v_A=B/\sqrt{\mu_0\rho_m}$。用第 3.5 节的单位换算可得
+取冷等离子体，令该面各系数不随角度变化， $\widehat{\nabla} _ \parallel v=i\widehat{k} _ \parallel v$。此时 $\mathcal{L} _ 2$ 在该谐波上退化为一个数。令 $\bar{L}$ 为参考长度， $\widehat{k} _ \parallel=\bar{L} k_\parallel$， $v_A=B/\sqrt{\mu_0\rho_m}$。用第 3.5 节的单位换算可得
 
 $$
-\mathcal{L}_2 v=G_x(\widehat{B}^2\widehat{k}_\parallel^2-\widehat{\omega}^2 n_0)v,\qquad
+\mathcal{L} _ 2 v=G_x(\widehat{B}^2\widehat{k} _ \parallel^2-\widehat{\omega}^2 n_0)v,\qquad
 \omega^2=k_\parallel^2 v_A^2 .
 $$
 
@@ -296,7 +296,7 @@ $$
 
 #### 从模拟的归一化量回到物理量
 
-用 $\bar{B},\bar{L},\bar{\rho}$ 表示参考场强、长度和质量密度。参考时间是 Alfvén 渡越时间 $\bar{t}=\bar{L}\sqrt{\mu_0\bar{\rho}}/\bar{B}$。在下面各式中 $\nabla$ 对物理长度求导，$x$ 是归一化极向磁通。
+用 $\bar{B},\bar{L},\bar{\rho}$ 表示参考场强、长度和质量密度。参考时间是 Alfvén 渡越时间 $\bar{t}=\bar{L}\sqrt{\mu_0\bar{\rho}}/\bar{B}$。在下面各式中 $\nabla$ 对物理长度求导， $x$ 是归一化极向磁通。
 
 $$
 \tau=t/\bar{t},\quad \widehat{\omega}=\omega\bar{t},\quad \widehat{B}=B/\bar{B},\quad
@@ -314,17 +314,17 @@ $$
 
 #### 热压闭合中的因子 2
 
-温度以能量计，$P_i=n_iT_i$，$P_e=n_eT_e$。沿用混合模拟的热背景 $P_0=P_i+P_e$ 和 `GK_gamma`。令 $\Pi=\mu_0\Gamma P_0$，单位为 $\mathrm{T}^2$。$\beta_{\rm code}$ 是压强方程的系数。
+温度以能量计， $P_i=n_iT_i$， $P_e=n_eT_e$。沿用混合模拟的热背景 $P_0=P_i+P_e$ 和 `GK_gamma`。令 $\Pi=\mu_0\Gamma P_0$，单位为 $\mathrm{T}^2$。 $\beta_{\rm code}$ 是压强方程的系数。
 
 $$
 \Gamma=\frac{P_e+7P_i/4}{P_e+P_i},\qquad
-\widehat{P}_0=\frac{2\mu_0P_0}{\bar{B}^2},\qquad
-\Gamma\widehat{P}_0=\frac{2\Pi}{\bar{B}^2}.
+\widehat{P} _ 0=\frac{2\mu_0P_0}{\bar{B}^2},\qquad
+\Gamma\widehat{P} _ 0=\frac{2\Pi}{\bar{B}^2}.
 $$
 
 $$
-\beta_{\rm code}=\frac{\widehat{B}^2}{1/2+\widehat{B}^2/(\Gamma\widehat{P}_0)}
-=\frac{\Gamma\widehat{P}_0}{1+\Gamma\widehat{P}_0/(2\widehat{B}^2)}
+\beta_{\rm code}=\frac{\widehat{B}^2}{1/2+\widehat{B}^2/(\Gamma\widehat{P} _ 0)}
+=\frac{\Gamma\widehat{P} _ 0}{1+\Gamma\widehat{P} _ 0/(2\widehat{B}^2)}
 =\frac{2\Pi/\bar{B}^2}{1+\Pi/B^2}.
 $$
 
@@ -338,7 +338,7 @@ $$
 $$
 
 $$
-\widehat{B}^2\widehat{\nabla}_\parallel\left(\frac{G_x}{\widehat{B}}\widehat{\nabla}_\parallel\widehat{\Phi}\right)
+\widehat{B}^2\widehat{\nabla} _ \parallel\left(\frac{G_x}{\widehat{B}}\widehat{\nabla} _ \parallel\widehat{\Phi}\right)
 =\frac{B^2\bar{L}}{\bar{B}^2}\nabla_\parallel\left(\frac{G}{B\bar{B}^2\bar{L}}\nabla_\parallel\Phi\right)
 =\frac{B^2}{\bar{B}^4}\nabla_\parallel\left(\frac{G}{B}\nabla_\parallel\Phi\right),
 $$
@@ -359,7 +359,7 @@ $$
 
 #### 先处理内层导数，再处理外层导数
 
-第 2 节给出 $\nabla_\parallel=(B/D)\mathcal{D}$，其中 $D$ 是磁面函数，$\mathcal{D}=\partial_{\theta_B}+q\partial_{\zeta_B}$。选用 $\Phi=B\phi$，可把感应方程中被沿场求导的整项作为未知量。于是
+第 2 节给出 $\nabla_\parallel=(B/D)\mathcal{D}$，其中 $D$ 是磁面函数， $\mathcal{D}=\partial_{\theta_B}+q\partial_{\zeta_B}$。选用 $\Phi=B\phi$，可把感应方程中被沿场求导的整项作为未知量。于是
 
 $$
 \frac{G}{B}\nabla_\parallel\Phi=\frac{G}{B}\frac{B}{D}\mathcal{D}\Phi
@@ -390,25 +390,25 @@ H=\frac{G}{D},\qquad J=\frac{\mu_0\rho_mDG}{B^4},\qquad
 N=\frac{4\Pi Dc^2}{B^4(1+\Pi/B^2)} .
 $$
 
-这三个系数与第 3.4 节的最高阶算符有如下直接关系。$B$ 和 $D$ 在所选磁面上均为正，换元和乘法不会改变允许的频率。
+这三个系数与第 3.4 节的最高阶算符有如下直接关系。 $B$ 和 $D$ 在所选磁面上均为正，换元和乘法不会改变允许的频率。
 
 $$
-\frac{D\bar{B}^4}{B^3}\mathcal{L}_2(x_0,\widehat{\omega})\left(\frac{\Phi}{B}\right)
+\frac{D\bar{B}^4}{B^3}\mathcal{L} _ 2(x_0,\widehat{\omega})\left(\frac{\Phi}{B}\right)
 =-\mathcal{D}(H\mathcal{D}\Phi)+(N-\omega^2J)\Phi .
 $$
 
-程序中取 $K=2Dc/B^3$、$L=D(\Pi+B^2)/B^4$。直接代入 $\Pi K^2/L$ 就得到上式的 $N$。因此 `bout` 需要网格的 `bxcvx` 和热压剖面。若任一曲率耦合关闭，压缩反馈消失，对应 $N=0$。
+程序中取 $K=2Dc/B^3$、 $L=D(\Pi+B^2)/B^4$。直接代入 $\Pi K^2/L$ 就得到上式的 $N$。因此 `bout` 需要网格的 `bxcvx` 和热压剖面。若任一曲率耦合关闭，压缩反馈消失，对应 $N=0$。
 
 #### 固定环向模数，只剩极向周期问题
 
-平衡与 $\zeta_B$ 无关。写 $\Phi=u(\theta_B)e^{-i|n|\zeta_B}$，定义 $\mathcal{D}_n=\partial_{\theta_B}-i|n|q$。$\mathcal{D}$ 作用一次得到 $e^{-i|n|\zeta_B}\mathcal{D}_n u$，再作用于 $H\mathcal{D}\Phi$ 时也可提取相同相位。于是第 1 节方程化为
+平衡与 $\zeta_B$ 无关。写 $\Phi=u(\theta_B)e^{-i|n|\zeta_B}$，定义 $\mathcal{D} _ n=\partial_{\theta_B}-i|n|q$。 $\mathcal{D}$ 作用一次得到 $e^{-i|n|\zeta_B}\mathcal{D} _ n u$，再作用于 $H\mathcal{D}\Phi$ 时也可提取相同相位。于是第 1 节方程化为
 
 $$
--\mathcal{D}_n(H\mathcal{D}_n u)+Nu=\omega^2 Ju,\qquad
-u(2\pi)=u(0),\quad (H\mathcal{D}_n u)(2\pi)=(H\mathcal{D}_n u)(0).
+-\mathcal{D} _ n(H\mathcal{D} _ n u)+Nu=\omega^2 Ju,\qquad
+u(2\pi)=u(0),\quad (H\mathcal{D} _ n u)(2\pi)=(H\mathcal{D} _ n u)(0).
 $$
 
-> **周期条件施加在哪里**　这里比较的是固定 $\zeta_B$ 时相隔 $2\pi$ 的极向角。沿一条磁力线绕行一个极向周期还会前进 $2\pi q$ 的环向角，相位因而多出 $e^{-2\pi i|n|q}$。这一相移已经包含在 $\mathcal{D}_n$ 中，无需假设磁力线闭合，也无需令 $|n|q$ 为整数。
+> **周期条件施加在哪里**　这里比较的是固定 $\zeta_B$ 时相隔 $2\pi$ 的极向角。沿一条磁力线绕行一个极向周期还会前进 $2\pi q$ 的环向角，相位因而多出 $e^{-2\pi i|n|q}$。这一相移已经包含在 $\mathcal{D} _ n$ 中，无需假设磁力线闭合，也无需令 $|n|q$ 为整数。
 
 ## 4. 从逐磁面方程到谐波耦合矩阵
 
@@ -416,54 +416,54 @@ $$
 
 #### 用分部积分检查磁张力的符号
 
-对任意周期试验函数 $v$，定义内积 $\langle v,u\rangle=(2\pi)^{-1}\int_0^{2\pi}v^*u\,d\theta_B$。$q$ 在面上为实常数。对 $\partial_{\theta_B}$ 分部积分，端点项抵消。乘法项 $-i|n|q$ 取复共轭后变号，故 $\mathcal{D}_n^\dagger=-\mathcal{D}_n$。第 3.6 节方程给出
+对任意周期试验函数 $v$，定义内积 $\langle v,u\rangle=(2\pi)^{-1}\int_0^{2\pi}v^{\ast}u\thinspace d\theta_B$。 $q$ 在面上为实常数。对 $\partial_{\theta_B}$ 分部积分，端点项抵消。乘法项 $-i|n|q$ 取复共轭后变号，故 $\mathcal{D} _ n^\dagger=-\mathcal{D} _ n$。第 3.6 节方程给出
 
 $$
-\langle\mathcal{D}_n v,H\mathcal{D}_n u\rangle+\langle v,Nu\rangle
+\langle\mathcal{D} _ n v,H\mathcal{D} _ n u\rangle+\langle v,Nu\rangle
 =\omega^2\langle v,Ju\rangle .
 $$
 
-取 $v=u$ 时，左侧两项分别为磁力线弯曲和热压缩贡献，均非负。在正密度的非退化闭合磁面上 $J>0$。这就解释了理想问题为何给出实的非负 $\omega^2$。
+取 $v=u$ 时，左侧两项分别为磁力线弯曲和热压缩贡献，均非负。在正密度的非退化闭合磁面上 $J\gt 0$。这就解释了理想问题为何给出实的非负 $\omega^2$。
 
 #### 每个导数各贡献一个谐波因子
 
 令 $e_m=e^{im\theta_B}$，在截断区间取连续整数 $m$。把解和试验函数都用这组周期基表示。
 
 $$
-u=\sum_j\Phi_{m_j}e_{m_j},\qquad \mathcal{D}_n e_m=i(m-|n|q)e_m=-ik_m e_m,\qquad k_m=|n|q-m .
+u=\sum_j\Phi_{m_j}e_{m_j},\qquad \mathcal{D} _ n e_m=i(m-|n|q)e_m=-ik_m e_m,\qquad k_m=|n|q-m .
 $$
 
 任意极向系数 $X$ 的矩阵元取自其 Fourier 系数。令 $a=m_i-m_j$，则
 
 $$
-[X]_{ij}=\langle e_{m_i},Xe_{m_j}\rangle
-=\frac{1}{2\pi}\int_0^{2\pi}X(\theta_B)e^{-ia\theta_B}\,d\theta_B=\widehat{X}_a .
+[X] _ {ij}=\langle e_{m_i},Xe_{m_j}\rangle
+=\frac{1}{2\pi}\int_0^{2\pi}X(\theta_B)e^{-ia\theta_B}\thinspace d\theta_B=\widehat{X} _ a .
 $$
 
 取 $v=e_{m_i}$，左边第一个导数来自试验函数，须取复共轭。因此磁张力矩阵元为
 
 $$
-\langle\mathcal{D}_n e_{m_i},H\mathcal{D}_n e_{m_j}\rangle
-=(+ik_{m_i})(-ik_{m_j})\widehat{H}_a=k_{m_i}\widehat{H}_a k_{m_j}.
+\langle\mathcal{D} _ n e_{m_i},H\mathcal{D} _ n e_{m_j}\rangle
+=(+ik_{m_i})(-ik_{m_j})\widehat{H} _ a=k_{m_i}\widehat{H} _ a k_{m_j}.
 $$
 
 压缩和惯性均为乘法项。将每一列的贡献乘以 $\Phi_{m_j}$ 后求和，得到第 $i$ 行方程
 
 $$
-\sum_j(k_{m_i}\widehat{H}_{m_i-m_j}k_{m_j}+\widehat{N}_{m_i-m_j})\Phi_{m_j}
-=\omega^2\sum_j\widehat{J}_{m_i-m_j}\Phi_{m_j}.
+\sum_j(k_{m_i}\widehat{H} _ {m_i-m_j}k_{m_j}+\widehat{N} _ {m_i-m_j})\Phi_{m_j}
+=\omega^2\sum_j\widehat{J} _ {m_i-m_j}\Phi_{m_j}.
 $$
 
 #### 写成代码中的广义本征值问题
 
-记 $k=\mathrm{diag}(k_m)$，$A=k[H]k$、$M=[J]$。$\boldsymbol{\Phi}$ 是各 $\Phi_m$ 组成的列向量。允许非零解的条件等价于 $\det(A+[N]-\omega^2M)=0$，即第 3.4 节的退化条件在有限谐波空间中的表示。
+记 $k=\mathrm{diag}(k_m)$， $A=k[H]k$、 $M=[J]$。 $\boldsymbol{\Phi}$ 是各 $\Phi_m$ 组成的列向量。允许非零解的条件等价于 $\det(A+[N]-\omega^2M)=0$，即第 3.4 节的退化条件在有限谐波空间中的表示。
 
 $$
 (k[H]k+[N])\boldsymbol{\Phi}=\omega^2[J]\boldsymbol{\Phi},\qquad
-f_{\rm kHz}=\frac{\sqrt{\omega^2}}{2\pi\,10^3}.
+f_{\rm kHz}=\frac{\sqrt{\omega^2}}{2\pi\thinspace 10^3}.
 $$
 
-> **频隙从何而来**　$H,J,N$ 的一阶极向 Fourier 分量连接 $m$ 和 $m+1$。有效耦合非零时，原来相交的谱支发生分裂。程序也保留截断带内的高阶耦合。第 6 节给出解析检验和两个实际交叉面。
+> **频隙从何而来** $H,J,N$ 的一阶极向 Fourier 分量连接 $m$ 和 $m+1$。有效耦合非零时，原来相交的谱支发生分裂。程序也保留截断带内的高阶耦合。第 6 节给出解析检验和两个实际交叉面。
 
 ### 4.2 将矩阵解代回三场方程
 
@@ -476,7 +476,7 @@ $$
 =k_{\parallel,m}^2v_A^2 .
 $$
 
-有理面 $|n|q=m$ 上相应频率为零。这是剪切支的零频极限，下面含 $1/\widehat{\omega}$ 的回代仅用于非零根。$B/D$ 已通过 $H$ 和 $J$ 提供长度尺度，若再把矩阵中的 $k_m$ 除以 $qR_0$，就会重复计入。在一般几何中，程序保留 $B$ 的极向变化。
+有理面 $|n|q=m$ 上相应频率为零。这是剪切支的零频极限，下面含 $1/\widehat{\omega}$ 的回代仅用于非零根。 $B/D$ 已通过 $H$ 和 $J$ 提供长度尺度，若再把矩阵中的 $k_m$ 除以 $qR_0$，就会重复计入。在一般几何中，程序保留 $B$ 的极向变化。
 
 #### 从局部本征向量重建各场
 
@@ -485,7 +485,7 @@ $$
 为检验从三场到矩阵的消元，用第 7 节网格上的各组局部频率和谐波向量做回代。由 $u=\sum_m\Phi_m e_m$ 得 $\phi=u/B$。省略共同相位，按第 3.1 和 3.2 节重建主阶振幅。
 
 $$
-\Psi=\frac{\widehat{\nabla}_\parallel(\widehat{B}\phi)}{i\widehat{\omega}\widehat{B}},\quad
+\Psi=\frac{\widehat{\nabla} _ \parallel(\widehat{B}\phi)}{i\widehat{\omega}\widehat{B}},\quad
 P=\frac{2\beta_{\rm code}c_x k_x}{\widehat{\omega}}\phi,\quad
 U=-k_x^2n_0G_x\phi,\quad J_\parallel=-k_x^2G_x\Psi .
 $$
@@ -494,11 +494,11 @@ $$
 
 $$
 a=\mathcal{P}(-i\widehat{\omega} U),\qquad
-b=\mathcal{P}(-\widehat{B}^2\widehat{\nabla}_\parallel J_\parallel),\qquad
+b=\mathcal{P}(-\widehat{B}^2\widehat{\nabla} _ \parallel J_\parallel),\qquad
 d=\mathcal{P}(ik_xc_xP).
 $$
 
-每个根的相对残差为 $\|a-b-d\|_2/(\|a\|_2+\|b\|_2+\|d\|_2)$。下表取每个 $n$ 在 512 个原始磁面和全部保留根上的最大值。末列另用角向直接求积组装矩阵，与 FFT 结果按频率排序比较。
+每个根的相对残差为 $\Vert a-b-d\Vert_2/(\Vert a\Vert_2+\Vert b\Vert_2+\Vert d\Vert_2)$。下表取每个 $n$ 在 512 个原始磁面和全部保留根上的最大值。末列另用角向直接求积组装矩阵，与 FFT 结果按频率排序比较。
 
 | $n$ | $m$ 范围 | 每面根数 | 最大相对残差 | 最大频差 (kHz) |
 |---:|---|---:|---:|---:|
@@ -506,7 +506,7 @@ $$
 | 5 | $2$ 至 $38$ | 37 | $1.4\times10^{-11}$ | $1.85\times10^{-10}$ |
 | 6 | $5$ 至 $43$ | 39 | $2.6\times10^{-11}$ | $1.43\times10^{-10}$ |
 
-首组用 `bmag`、`rmag` 和参考离子密度 $10^{20}\,\mathrm{m}^{-3}$，$k_x=10^3$。另改用 2 T、1 m、$10^{19}\,\mathrm{m}^{-3}$ 和 $k_x=10^5$ 复核。表中残差取两组的较大值。这项检验只核对主阶方程的消元和投影，无法衡量全局模拟中低阶项的大小。
+首组用 `bmag`、`rmag` 和参考离子密度 $10^{20}\thinspace \mathrm{m}^{-3}$， $k_x=10^3$。另改用 2 T、1 m、 $10^{19}\thinspace \mathrm{m}^{-3}$ 和 $k_x=10^5$ 复核。表中残差取两组的较大值。这项检验只核对主阶方程的消元和投影，无法衡量全局模拟中低阶项的大小。
 
 ## 5. MAS 对照与本例的频率核算
 
@@ -527,7 +527,7 @@ Bao 等 [2] 第 4.2 节的慢声波近似令平行速度扰动为零，同时保
 
 $$
 K_{\rm ssw}=\frac{2F}{B^3}\frac{\partial B}{\partial\theta_B},\qquad
-K_{\rm bout}=\frac{2D}{B^3}\,c .
+K_{\rm bout}=\frac{2D}{B^3}\thinspace c .
 $$
 
 在自洽的静态、轴对称、各向同性理想 MHD 平衡中，两式至多相差方向符号，平方后消去。网格插值与数值求导会引入差异。MAS 的 `saw2` 可含漂移项，`Omega_tor_full` 另含平行声波。项目的 MAS 回归核对覆盖 `ssw` 和 `full`，`bout` 另按三场闭合核对。
@@ -550,7 +550,7 @@ $$
 
 ### 相邻谐波为什么在半整数螺距处相遇
 
-若只保留第 4 节矩阵的对角元，各谐波彼此独立。记下标 0 为极向平均值。因为各支共用相同的 $H_0$、$J_0$ 和 $N_0$，相邻两支等频时必有 $k_m^2=k_{m+1}^2$。
+若只保留第 4 节矩阵的对角元，各谐波彼此独立。记下标 0 为极向平均值。因为各支共用相同的 $H_0$、 $J_0$ 和 $N_0$，相邻两支等频时必有 $k_m^2=k_{m+1}^2$。
 
 $$
 \omega_{m,\mathrm{diag}}^2=\frac{k_m^2 H_0+N_0}{J_0},\qquad |n|q=m+\frac{1}{2},\qquad k_m=-k_{m+1}=\frac{1}{2}.
@@ -558,7 +558,7 @@ $$
 
 环形几何使系数含有一阶极向 Fourier 分量，因而耦合 $\Delta m=1$ 的谐波。椭圆度等截面整形也可引入 $\Delta m=2$ 及更高阶耦合。程序保留所选带宽内全部矩阵元。当交叉处有效耦合非零时，两支相互排斥，形成环形效应诱导的局部频隙（TAE gap）[1]。
 
-一个可解析的检验只保留相邻两个谐波，取 $N=0$、$H$ 为常数、$J=J_0(1+2\epsilon\cos\theta_B)$，其中 $0<\epsilon<1/2$。惯性矩阵的两个本征值为 $J_0(1\pm\epsilon)$。设无耦合时交叉频率为 $f_0$，则
+一个可解析的检验只保留相邻两个谐波，取 $N=0$、 $H$ 为常数、 $J=J_0(1+2\epsilon\cos\theta_B)$，其中 $0\lt \epsilon\lt 1/2$。惯性矩阵的两个本征值为 $J_0(1\pm\epsilon)$。设无耦合时交叉频率为 $f_0$，则
 
 $$
 f_{\rm low}=\frac{f_0}{\sqrt{1+\epsilon}},\qquad f_{\rm high}=\frac{f_0}{\sqrt{1-\epsilon}} .
@@ -566,7 +566,7 @@ $$
 
 ### 同一个 q 值为何出现两个不同的频隙
 
-以 DIII-D #159243 的 BOUT++ 网格为例。反剪切使 $q$ 在极小值两侧分别经过 $18.5/6$。两处的 $n=6$、$m=18,19$ 对角谱满足相同的交叉条件，但局部场强、度量、惯性和压缩系数不同。
+以 DIII-D #159243 的 BOUT++ 网格为例。反剪切使 $q$ 在极小值两侧分别经过 $18.5/6$。两处的 $n=6$、 $m=18,19$ 对角谱满足相同的交叉条件，但局部场强、度量、惯性和压缩系数不同。
 
 ![n=6 反剪切平衡上两处相邻谐波交叉](figures/gap-n6.png)
 
@@ -613,15 +613,15 @@ $$
 
 ### 交点只给出频率匹配条件
 
-在统一的等离子体参考系内，若全局模实频率 $f_{\rm mode}$ 与某一局部谱支 $f_j$ 在磁面 $s_*$ 相等，该磁面就是候选共振面。以下用 $s=\psi_N$ 标记磁面，$s_{\min}$ 为 $q$ 最小处。
+在统一的等离子体参考系内，若全局模实频率 $f_{\rm mode}$ 与某一局部谱支 $f_j$ 在磁面 $s_{\ast}$ 相等，该磁面就是候选共振面。以下用 $s=\psi_N$ 标记磁面， $s_{\min}$ 为 $q$ 最小处。
 
 $$
-f_j(s_*)=f_{\rm mode},\qquad \Delta\rho=\left|\rho_{\rm tor}(s_*)-\rho_{\rm tor}(s_{\min})\right|.
+f_j(s_{\ast})=f_{\rm mode},\qquad \Delta\rho=\left|\rho_{\rm tor}(s_{\ast})-\rho_{\rm tor}(s_{\min})\right|.
 $$
 
 连续谱共振可将全局振荡的能量传向局部小尺度。实际传能还取决于全局模在该处的幅度、与局部谐波的投影、谱支斜率以及共振层的连接条件 [2, 3]。本程序只计算保守局部问题的实频率，未计算跨磁面的能流。
 
-三个算例的最近交点距 $q_{\min}$ 面均约 0.12。$n=4$ 的最近交点在外侧，$n=5,6$ 的在内侧。$q_{\min}$ 面只是几何参照，实际模峰和模宽可能随 $n$ 改变。交点数相同也不意味着阻尼相同。
+三个算例的最近交点距 $q_{\min}$ 面均约 0.12。 $n=4$ 的最近交点在外侧， $n=5,6$ 的在内侧。 $q_{\min}$ 面只是几何参照，实际模峰和模宽可能随 $n$ 改变。交点数相同也不意味着阻尼相同。
 
 > **本例结论**　三个模式都存在候选共振面。仅凭这三张谱图，无法将 $n=6$ 的增长率下降归因于更强的连续谱阻尼，也无法排除快离子驱动变化或数值耗散的影响。
 
@@ -650,7 +650,7 @@ $$
 
 | 网格变量 | 含义与单位 | 在计算中的作用 |
 |---|---|---|
-| `Rxy`、`Bpxy`、`Btxy` | 大半径 (m)，极向和环向场 (T) | 计算 $G$、$F$ 和 $B$ |
+| `Rxy`、`Bpxy`、`Btxy` | 大半径 (m)，极向和环向场 (T) | 计算 $G$、 $F$ 和 $B$ |
 | `hthe`、`dy`、`ShiftAngle` | 弧长因子、角步长、累计扭转角 | 沿极向积分并求安全因子 |
 | `psixy`、`psi_tor` | 极向磁通与已归一化环向磁通 | 确定两个径向坐标 |
 | `Niexp`、`Neexp` | 离子和电子数密度 ($\mathrm{m}^{-3}$) | 离子惯性与两个热分压 |
@@ -691,23 +691,23 @@ for n, f in CASES:
 
 ### 加入平行声波会改变什么
 
-可选的 `full` 模型在剪切变量之外引入声学变量 $x$。记 $Q=\mu_0\rho_m$、$C=(-[K],k)$，其中 $K$ 采用 `ssw` 的场强导数形式。用辅助压强变量 $p$ 满足 $[L]p=kx-[K]\boldsymbol{\Phi}$，可将程序的厄米广义本征问题等价写为
+可选的 `full` 模型在剪切变量之外引入声学变量 $x$。记 $Q=\mu_0\rho_m$、 $C=(-[K],k)$，其中 $K$ 采用 `ssw` 的场强导数形式。用辅助压强变量 $p$ 满足 $[L]p=kx-[K]\boldsymbol{\Phi}$，可将程序的厄米广义本征问题等价写为
 
 $$
-A\boldsymbol{\Phi}-\Pi[K]p=\omega^2 M\boldsymbol{\Phi},\qquad \Pi k p=\omega^2 QD\,x .
+A\boldsymbol{\Phi}-\Pi[K]p=\omega^2 M\boldsymbol{\Phi},\qquad \Pi k p=\omega^2 QD\thinspace x .
 $$
 
 实现通过线性求解消去 $p$，压缩矩阵为 $\Pi C^\dagger [L]^{-1}C$。若保留 $N_m$ 个谐波，`full` 求出 $2N_m$ 个根。其 `shear_fraction` 表示剪切通道占总惯性范数的比例。`full` 不使用只适合两条低频剪切支的 `LowBranches` 或相邻频隙表。与 MAS 的对照见[局部方程和数值核对](../validation/README.md)。
 
 ### 频率排序与分辨率
 
-**谐波截断。** 自动选取从 $\lfloor\min(|n|q)\rfloor-d$ 到 $\lceil\max(|n|q)\rceil+d$ 的整数，$d$ 为 `pad`。防止 Fourier 系数索引重叠需满足 $N_\theta>2(m_{\max}-m_{\min})$。$n=6$ 时本例保留 $m=5,\ldots,43$，共 39 个剪切根。
+**谐波截断。** 自动选取从 $\lfloor\min(|n|q)\rfloor-d$ 到 $\lceil\max(|n|q)\rceil+d$ 的整数， $d$ 为 `pad`。防止 Fourier 系数索引重叠需满足 $N_\theta\gt 2(m_{\max}-m_{\min})$。 $n=6$ 时本例保留 $m=5,\ldots,43$，共 39 个剪切根。
 
 **频率标签。** 在 `continuum.npz` 中，`freq_kHz` 每行按频率升序排列。`dominant_m` 给出剪切变量中幅值最大的谐波，混合区可能换标。只有 `diagonal_kHz` 的列才固定对应输入的 $m$。`--fmax` 仅限制绘图范围。
 
 **径向加密。** `LowBranches` 先插值 $|n|q$，在邻近磁面上用目标螺距重新求解最低两支，再插值频率并求根。`local_gaps` 在半整数螺距上使用同一方法。插值可以减少排序造成的误差，无法补回原网格缺少的径向信息。
 
-**矩阵核对。** 第 4.2 节的独立求积使用 256 个角点。令 $V_{aj}=e^{im_j\theta_a}$，$W_{aj}=-ik_{m_j}V_{aj}$，以 $W^\dagger\mathrm{diag}(H)W/256$ 计算 $A$，以 $V$ 同理计算 $[N]$ 和 $M$。两种方法使用同一网格和闭合。三个 $n$ 在 512 个磁面上的全部频率与 FFT 组装结果相差小于 $2\times10^{-10}$ kHz。
+**矩阵核对。** 第 4.2 节的独立求积使用 256 个角点。令 $V_{aj}=e^{im_j\theta_a}$， $W_{aj}=-ik_{m_j}V_{aj}$，以 $W^\dagger\mathrm{diag}(H)W/256$ 计算 $A$，以 $V$ 同理计算 $[N]$ 和 $M$。两种方法使用同一网格和闭合。三个 $n$ 在 512 个磁面上的全部频率与 FFT 组装结果相差小于 $2\times10^{-10}$ kHz。
 
 **分辨率核对。** 将 $n=6$ 的 `ntheta` 从 256 提到 512、`pad` 从 12 提到 16，512 个原始磁面上最低两支的最大绝对变化约为 0.0041 kHz。把螺距加密步长从 0.0125 减半后，六个交点在保留四位小数时一致。这只检验给定输入的数值收敛性。
 
