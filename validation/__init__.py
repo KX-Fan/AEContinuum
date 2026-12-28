@@ -1,1 +1,1 @@
-"""Optional MAS comparison for DIII-D shot 159243."""
+"""Continuum benchmarks and convergence checks for DIII-D shot 159243."""

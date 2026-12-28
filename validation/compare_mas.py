@@ -1,4 +1,4 @@
-"""Run from the project root with python -m validation.compare_mas."""
+"""Compare the n=4 continuum with reference frequencies on the same flux surfaces."""
 import argparse
 import csv
 import json
