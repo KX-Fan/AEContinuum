@@ -30,7 +30,7 @@ $$
 |---|---|---|---|
 | `cold` | 置零，保留几何耦合 | 无 | 检验磁张力和惯性 |
 | `bout` | 网格曲率与四个热剖面 | 无 | 复现本例三联图 |
-| `ssw` | 由场强的极向导数重建曲率 | 无 | MAS 理想慢声波近似 |
+| `ssw` | 由场强的极向导数重建曲率 | 无 | 理想慢声波近似 |
 | `full` | 联立剪切与平行声学变量 | 有 | 研究两类局部谱的混合 |
 
 复现三联图需显式选择 `bout`。`auto` 有热压闭合时选 `ssw`，只有密度时选 `cold`。
@@ -130,7 +130,7 @@ $$
 
 #### 关闭平行声波时还保留什么
 
-`compress=false` 关掉平行速度方程及压强方程里的平行速度散度。三联图仍取 `evolve_pressure`、`include_curvature` 和 `phi_curv` 开启。电势扰动通过 $\mathcal{C}\phi$ 改变热压，热压扰动又通过 $\mathcal{C} P$ 改变涡量。这一过程无需平行速度扰动 [2]。
+`compress=false` 关掉平行速度方程及压强方程里的平行速度散度。三联图仍取 `evolve_pressure`、`include_curvature` 和 `phi_curv` 开启。电势扰动通过 $\mathcal{C}\phi$ 改变热压，热压扰动又通过 $\mathcal{C} P$ 改变涡量。这一过程无需平行速度扰动。
 
 > **取极限的顺序**　先按第 1 节选取无耗散、无漂移、无快离子动态反馈的理想模型，再考察径向短波长。若保留电阻或有限回旋半径项，它们可能随径向波数增大而变得重要。这里推导的是理想连续谱。
 
@@ -275,7 +275,7 @@ $$
 \mathcal{L} _ 2(x_0,\widehat{\omega})\thinspace v=0,\qquad v\neq 0 .
 $$
 
-若 $\mathcal{L} _ 2$ 可逆，主阶只能取 $v=0$。若存在非零周期函数 $v$ 使 $\mathcal{L} _ 2v=0$，就无法由全局方程唯一解出该分量的径向二阶导数。这种退化给出理想连续谱的局部共振条件 [4]。决定频率的算符里只剩该面上的系数和沿场导数。
+若 $\mathcal{L} _ 2$ 可逆，主阶只能取 $v=0$。若存在非零周期函数 $v$ 使 $\mathcal{L} _ 2v=0$，就无法由全局方程唯一解出该分量的径向二阶导数。这种退化给出理想连续谱的局部共振条件 [3]。决定频率的算符里只剩该面上的系数和沿场导数。
 
 #### 用单谐波说明退化条件
 
@@ -508,29 +508,29 @@ $$
 
 首组用 `bmag`、`rmag` 和参考离子密度 $10^{20}\thinspace \mathrm{m}^{-3}$， $k_x=10^3$。另改用 2 T、1 m、 $10^{19}\thinspace \mathrm{m}^{-3}$ 和 $k_x=10^5$ 复核。表中残差取两组的较大值。这项检验只核对主阶方程的消元和投影，无法衡量全局模拟中低阶项的大小。
 
-## 5. MAS 对照与本例的频率核算
+## 5. 曲率的计算与局部频率分解
 
-### MAS 中的对应方程
+### 两种模型怎样计算测地曲率压缩
 
-Bao 等 [2] 第 4.2 节的慢声波近似令平行速度扰动为零，同时保留非均匀磁场中 $\mathbf{E}\times\mathbf{B}$ 漂移的压缩效应，参见式 (26) 至 (28)。AEContinuum 参考 MAS 的 `alcon` 模块构造无抗磁漂移的局部矩阵。本例的压缩系数另从第 3 节的 BOUT++ 闭合得到。
+`bout` 和 `ssw` 均关闭平行声波，保留非均匀磁场中 $\mathbf{E}\times\mathbf{B}$ 漂移引起的热压缩。两者都按第 4 节的单场方程求解，区别在于如何从平衡量得到曲率系数 $K$。
 
-在本次对照的 MAS 版本中，`runme_bao_23nf_figure12.m` 第 81、82 行先构造系数，再调用 `alcon_solver`。下表采用第 2 节的角度方向和 SI 单位。
-
-| 计算步骤 | MAS 代码位置 | AEContinuum 中的实现 |
-|---|---|---|
-| 几何与热压缩 | `alcon_interface.m` 第 34 至 47 行 | `_matrices` 计算 $H,J,K,L,N$ 并作 FFT |
-| 磁力线弯曲 | `alcon_solver.m` 第 105 行 | `matA` 对应 $k[H]k$ |
-| 惯性与压缩 | `alcon_solver.m` 第 82、115 行 | `matB` 对应 $[J]$，`matN` 对应 $[N]$ |
-| 理想剪切波根 | `alcon_solver.m` 第 135 至 140 行 | `eigh` 给出 $\omega^2$，`ssw` 对照 `saw1` |
-
-**曲率的取法。** `ssw` 依据 MAS 的场强导数构造 $K$。本例 `bout` 直接使用 BOUT++ 网格上的曲率分量。两种模型取相同的 $L=D(\Pi+B^2)/B^4$，均先计算 $N=\Pi K^2/L$ 再投影。
+`ssw` 用场强 $B$ 对 Boozer 极向角的导数重建曲率。`bout` 直接读取 BOUT++ 网格的 `bxcvx`，即第 3 节的 $c$。按第 2 节的角度约定，两种表达式为
 
 $$
 K_{\rm ssw}=\frac{2F}{B^3}\frac{\partial B}{\partial\theta_B},\qquad
 K_{\rm bout}=\frac{2D}{B^3}\thinspace c .
 $$
 
-在自洽的静态、轴对称、各向同性理想 MHD 平衡中，两式至多相差方向符号，平方后消去。网格插值与数值求导会引入差异。MAS 的 `saw2` 可含漂移项，`Omega_tor_full` 另含平行声波。项目的 MAS 回归核对覆盖 `ssw` 和 `full`，`bout` 另按三场闭合核对。
+在自洽的静态、轴对称、各向同性理想 MHD 平衡中，两式至多相差一个方向符号。两种模型都取 $L=D(\Pi+B^2)/B^4$，在各极向采样点计算 $N=\Pi K^2/L$。平方消去了方向符号，网格插值与数值求导仍可能带来差异。
+
+下表将第 4 节的矩阵与 [solver.py](aecontinuum/solver.py) 中的计算步骤逐项对应。
+
+| 计算步骤 | 数学表达式 | 代码实现 |
+|---|---|---|
+| 磁力线弯曲 | $A=k[H]k$ | `_matrices` 将 `matrix(H)` 的每一行和每一列分别乘以对应的谐波因子 |
+| 离子惯性 | $M=[J]$ | `_matrices` 用 `matrix(J)` 构造广义本征方程右端的矩阵 |
+| 测地曲率压缩 | $[N]=[\Pi K^2/L]$ | `_matrices` 先逐点计算 `Pi * K**2 / L`，再做 Fourier 投影 |
+| 剪切波频率 | $(A+[N])\boldsymbol{\Phi}=\omega^2 M\boldsymbol{\Phi}$ | `solve` 调用 `eigh` 求出 $\omega^2$，再换算为 kHz |
 
 ### n = 6 的磁张力与压缩贡献
 
@@ -619,7 +619,7 @@ $$
 f_j(s_{\ast})=f_{\rm mode},\qquad \Delta\rho=\left|\rho_{\rm tor}(s_{\ast})-\rho_{\rm tor}(s_{\min})\right|.
 $$
 
-连续谱共振可将全局振荡的能量传向局部小尺度。实际传能还取决于全局模在该处的幅度、与局部谐波的投影、谱支斜率以及共振层的连接条件 [2, 3]。本程序只计算保守局部问题的实频率，未计算跨磁面的能流。
+连续谱共振可将全局振荡的能量传向局部小尺度。实际传能还取决于全局模在该处的幅度、与局部谐波的投影、谱支斜率以及共振层的连接条件 [2]。本程序只计算保守局部问题的实频率，未计算跨磁面的能流。
 
 三个算例的最近交点距 $q_{\min}$ 面均约 0.12。 $n=4$ 的最近交点在外侧， $n=5,6$ 的在内侧。 $q_{\min}$ 面只是几何参照，实际模峰和模宽可能随 $n$ 改变。交点数相同也不意味着阻尼相同。
 
@@ -640,7 +640,7 @@ $$
 
 **空间重叠。** 用同一次模拟线性阶段的复谐波，核对共振面附近的振幅、径向相位和极化。对 $n=6$ 可先查 0.3124 和 0.3254 附近。最内侧两根相距约 0.00353，小于当地一个径向网格间距，模拟未必能分开这两层。
 
-**能量与收敛。** 在一致的时间窗内分别比较快离子做功、波能变化、共振区能流和显式耗散。改变径向分辨率及耗散参数，检查局部小尺度和净增长率是否收敛。需要定量阻尼率时，应结合共振层处理的全局计算 [3]。
+**能量与收敛。** 在一致的时间窗内分别比较快离子做功、波能变化、共振区能流和显式耗散。改变径向分辨率及耗散参数，检查局部小尺度和净增长率是否收敛。需要定量阻尼率时，应结合共振层处理的全局计算 [2]。
 
 ## 9. 输入约定与算例复现
 
@@ -685,7 +685,7 @@ for n, f in CASES:
     print(n, [(round(float(scan.radius(s)), 4), j) for s, j in scan.crossings(f)])
 ~~~
 
-也可运行 `notebooks/continuum_n456.ipynb` 复现三联图。没有实验网格时，可按[项目首页](../README.md)生成合成圆截面网格，检查 `cold` 的几何耦合。该示例缺少 `bout` 要求的热剖面和曲率。
+也可运行 `notebooks/continuum_n456.ipynb` 复现三联图。没有实验网格时，可按[项目首页](README.md)生成合成圆截面网格，检查 `cold` 的几何耦合。该示例缺少 `bout` 要求的热剖面和曲率。
 
 ## 10. 数值核对与模型边界
 
@@ -697,7 +697,7 @@ $$
 A\boldsymbol{\Phi}-\Pi[K]p=\omega^2 M\boldsymbol{\Phi},\qquad \Pi k p=\omega^2 QD\thinspace x .
 $$
 
-实现通过线性求解消去 $p$，压缩矩阵为 $\Pi C^\dagger [L]^{-1}C$。若保留 $N_m$ 个谐波，`full` 求出 $2N_m$ 个根。其 `shear_fraction` 表示剪切通道占总惯性范数的比例。`full` 不使用只适合两条低频剪切支的 `LowBranches` 或相邻频隙表。与 MAS 的对照见[局部方程和数值核对](../validation/README.md)。
+实现通过线性求解消去 $p$，压缩矩阵为 $\Pi C^\dagger [L]^{-1}C$。若保留 $N_m$ 个谐波，`full` 求出 $2N_m$ 个根。其 `shear_fraction` 表示剪切通道占总惯性范数的比例。`full` 不使用只适合两条低频剪切支的 `LowBranches` 或相邻频隙表。分块矩阵及其等价性检验见[局部方程和数值核对](validation/README.md)。
 
 ### 频率排序与分辨率
 
@@ -715,10 +715,8 @@ $$
 
 [1] C. Z. Cheng and M. S. Chance. Low-n shear Alfvén spectra in axisymmetric toroidal plasmas. Physics of Fluids 29, 3695–3701 (1986). [DOI 10.1063/1.865801](https://doi.org/10.1063/1.865801)
 
-[2] J. Bao et al. MAS: a versatile Landau-fluid eigenvalue code for plasma stability analysis in general geometry. Nuclear Fusion 63, 076021 (2023). [DOI 10.1088/1741-4326/acd1a0](https://doi.org/10.1088/1741-4326/acd1a0)　参见第 3.1、4.1、4.2 和 6.1 节及图 11、12。
+[2] H. L. Berk, J. W. Van Dam, Z. Guo and D. M. Lindberg. Continuum damping of low-n toroidicity-induced shear Alfvén eigenmodes. Physics of Fluids B 4, 1806–1835 (1992). [DOI 10.1063/1.860455](https://doi.org/10.1063/1.860455)
 
-[3] H. L. Berk, J. W. Van Dam, Z. Guo and D. M. Lindberg. Continuum damping of low-n toroidicity-induced shear Alfvén eigenmodes. Physics of Fluids B 4, 1806–1835 (1992). [DOI 10.1063/1.860455](https://doi.org/10.1063/1.860455)
+[3] G. W. Bowden and M. J. Hole. A singular finite element technique for calculating continuum damping of Alfvén eigenmodes. Physics of Plasmas 22, 022116 (2015). [DOI 10.1063/1.4907792](https://doi.org/10.1063/1.4907792)　参见[预印本](https://arxiv.org/abs/1411.7111)式 (2)、(8) 和第 3 节的径向退化条件。
 
-[4] G. W. Bowden and M. J. Hole. A singular finite element technique for calculating continuum damping of Alfvén eigenmodes. Physics of Plasmas 22, 022116 (2015). [DOI 10.1063/1.4907792](https://doi.org/10.1063/1.4907792)　参见[预印本](https://arxiv.org/abs/1411.7111)式 (2)、(8) 和第 3 节的径向退化条件。
-
-BOUT++ hybrid 的 `elm_pb.cxx` 第 3498 至 3501、3547、4454 行给出热闭合，第 4926 至 4937、4965 至 4967 行给出电势和电流关系。第 5122、5186、5191、5215、5370、5381 和 5417 至 5423 行给出三场演化与平行声波开关。本项目的[网格读取](../aecontinuum/bout.py)、[压强闭合](../aecontinuum/profiles.py)、[矩阵组装](../aecontinuum/solver.py)与[共振面搜索](../aecontinuum/resonance.py)可分别核查。
+BOUT++ hybrid 的 `elm_pb.cxx` 第 3498 至 3501、3547、4454 行给出热闭合，第 4926 至 4937、4965 至 4967 行给出电势和电流关系。第 5122、5186、5191、5215、5370、5381 和 5417 至 5423 行给出三场演化与平行声波开关。本项目的[网格读取](aecontinuum/bout.py)、[压强闭合](aecontinuum/profiles.py)、[矩阵组装](aecontinuum/solver.py)与[共振面搜索](aecontinuum/resonance.py)可分别核查。
