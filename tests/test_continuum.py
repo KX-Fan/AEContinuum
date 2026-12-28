@@ -89,7 +89,7 @@ class TestPhysics(unittest.TestCase):
             LowBranches(solve(g, 1, density=N0, model="full", gamma=1.5))
 
     def test_full_against_pressure_pencil(self):
-        # Compare the Hermitian formulation against the original MAS blocks.
+        # Check the Hermitian formulation against the coupled shear and pressure equations.
         g = cylinder([1.53])
         g.B *= 1.0 + 0.12 * np.cos(T) + 0.02 * np.sin(3 * T)
         g.gradpsi2 *= 1.0 + 0.17 * np.sin(T)
@@ -130,7 +130,7 @@ class TestPhysics(unittest.TestCase):
 
 
 HAS_DESC = DEMO.is_file() and PROFILE.is_file()
-MAS_REFERENCE = PROFILE.parents[1] / "validation" / "mas_n4.npz"
+N4_REFERENCE = PROFILE.parents[1] / "validation" / "mas_n4.npz"
 
 
 class TestFiles(unittest.TestCase):
@@ -154,10 +154,11 @@ class TestFiles(unittest.TestCase):
         self.assertEqual(len(plot(r, fmax=180).axes), 3)
 
     @unittest.skipUnless(
-        HAS_DESC and MAS_REFERENCE.is_file(), "optional DIII-D and MAS reference data required"
+        HAS_DESC and N4_REFERENCE.is_file(),
+        "optional DIII-D equilibrium, profiles and n=4 reference spectra required",
     )
-    def test_mas_reference(self):
-        with np.load(MAS_REFERENCE) as ref:
+    def test_n4_reference_spectra(self):
+        with np.load(N4_REFERENCE) as ref:
             g = from_gfile(DEMO, surfaces=ref["psi"])
             for model in ["full", "ssw"]:
                 r = solve(g, 4, profile=PROFILE, m_range=(9, 25), model=model)
