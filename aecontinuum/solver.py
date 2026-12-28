@@ -50,7 +50,7 @@ def _derivative(values):
 
 
 def _matrices(g, p, i, k, diff):
-    """MAS H,J,K,L coefficients in SI. k = |n| q - m."""
+    """Assemble the two Fourier matrices on surface i in SI units, with k = |n| q - m."""
 
     def matrix(values):
         return (np.fft.fft(values) / values.size)[diff]
